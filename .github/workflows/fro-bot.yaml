@@ -619,6 +619,12 @@ jobs:
           auth-json: ${{ secrets.OPENCODE_AUTH_JSON }}
           github-token: ${{ secrets.FRO_BOT_PAT }}
           model: ${{ vars.FRO_BOT_MODEL }}
+          # Manual auto resolves to working-dir; a prompted dispatch must deliver a branch/PR.
+          output-mode: >-
+            ${{
+              (github.event_name == 'workflow_dispatch' && inputs.prompt != '' && 'branch-pr')
+              || 'auto'
+            }}
           opencode-config: ${{ secrets.OPENCODE_CONFIG }}
           prompt: ${{ env.PROMPT }}
           timeout: 0
