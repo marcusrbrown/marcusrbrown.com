@@ -617,7 +617,27 @@ jobs:
         with:
           auth-json: ${{ secrets.OPENCODE_AUTH_JSON }}
           github-token: ${{ secrets.FRO_BOT_PAT }}
-          model: ${{ vars.FRO_BOT_MODEL }}
+          # Model by kind of work. The tiers are mutually exclusive and each carries its own
+          # FRO_BOT_MODEL fallback: `true && ''` is falsy, so a bare tier would fall through to
+          # the next tier instead of the fallback.
+          #   review: pull_request, pull_request_review_comment, issue_comment on a pull request,
+          #           workflow_dispatch with mode=review
+          #   act:    schedule, and every other workflow_dispatch
+          # Any other event (issues, issue_comment on an issue, discussion_comment) uses FRO_BOT_MODEL.
+          model: >-
+            ${{
+              (
+                github.event_name == 'pull_request'
+                || github.event_name == 'pull_request_review_comment'
+                || (github.event_name == 'issue_comment' && github.event.issue.pull_request)
+                || (github.event_name == 'workflow_dispatch' && inputs.mode == 'review')
+              ) && (vars.FRO_BOT_MODEL_REVIEW || vars.FRO_BOT_MODEL)
+              || (
+                github.event_name == 'schedule'
+                || (github.event_name == 'workflow_dispatch' && inputs.mode != 'review')
+              ) && (vars.FRO_BOT_MODEL_ACT || vars.FRO_BOT_MODEL)
+              || vars.FRO_BOT_MODEL
+            }}
           # Manual auto resolves to working-dir; a prompted dispatch outside review mode delivers a branch/PR.
           output-mode: >-
             ${{

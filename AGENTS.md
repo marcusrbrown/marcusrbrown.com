@@ -127,4 +127,5 @@ Custom setup action at `.github/actions/setup/` handles Node 22 + pnpm + optiona
 - `__GITHUB_PAGES__` define injected at build time
 - `scripts/verify-*.sh` are one-time migration/verification scripts — safe to ignore
 - Shared configs from `@bfra.me` org — ESLint, Prettier, TypeScript base configs
+- Fro Bot model: `fro-bot.yaml` picks it by kind of work — `FRO_BOT_MODEL_REVIEW` for pull request runs and review-mode dispatches, `FRO_BOT_MODEL_ACT` for schedules and other dispatches, `FRO_BOT_MODEL` for everything else; each tier falls back to `FRO_BOT_MODEL` inside its own condition
 - Lighthouse CI configured via `lhci.config.js` + `.lighthouseci/`
