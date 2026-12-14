@@ -566,9 +566,9 @@ jobs:
           GH_TOKEN: ${{ secrets.FRO_BOT_PAT }}
         run: |
           pr_number="${{ github.event.issue.number }}"
-          is_fork=$(gh api "repos/${{ github.repository }}/pulls/${pr_number}" --jq '.head.repo.fork // "unknown"')
-          if [ "$is_fork" != "false" ]; then
-            echo "::error::Refusing to check out fork PR head from comment trigger (PR #${pr_number}, fork=${is_fork})."
+          same_repo=$(gh api "repos/${{ github.repository }}/pulls/${pr_number}" --jq '.head.repo.full_name == "${{ github.repository }}"')
+          if [ "$same_repo" != "true" ]; then
+            echo "::error::Refusing to check out fork PR head from comment trigger (PR #${pr_number})."
             exit 1
           fi
 
@@ -659,7 +659,6 @@ jobs:
           opencode-config: ${{ secrets.OPENCODE_CONFIG }}
           systematic-config: ${{ vars.FRO_BOT_SYSTEMATIC_CONFIG }}
           prompt: ${{ env.PROMPT }}
-          timeout: 0
           isolate-agent: 'true'
           s3-backup: 'true'
           s3-bucket: ${{ vars.FRO_BOT_S3_BUCKET }}
