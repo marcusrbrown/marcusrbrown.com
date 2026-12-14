@@ -609,7 +609,7 @@ jobs:
             }}
 
       - name: Run Fro Bot
-        uses: fro-bot/agent@b0ce46e5cd54dcdb572da318f34d5806c5244bc9 # v0.165.1
+        uses: fro-bot/agent@a025c19a93040d538e3b9a4108459410e25a3676 # v0.166.0
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.FRO_BOT_S3_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.FRO_BOT_S3_SECRET_ACCESS_KEY }}
