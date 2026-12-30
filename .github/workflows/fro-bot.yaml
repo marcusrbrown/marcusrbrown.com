@@ -163,6 +163,8 @@ env:
     Analyze all categories independently, but perform write actions serially.
     Do not keep multiple branches checked out at once. Complete one mutation,
     return to a clean working tree, then continue.
+    Create every new fix branch from the latest `origin/main`, never from a PR
+    branch you were repairing.
 
     DEDUPLICATION (applies to ALL categories)
     Before creating any new PR or issue, search for an existing open
@@ -650,10 +652,12 @@ jobs:
               ) && (vars.FRO_BOT_MODEL_ACT || vars.FRO_BOT_MODEL)
               || vars.FRO_BOT_MODEL
             }}
-          # Manual auto resolves to working-dir; a prompted dispatch outside review mode delivers a branch/PR.
+          # Scheduled autoheal and a prompted dispatch outside review mode deliver a branch/PR. Other manual and
+          # scheduled runs stay on auto, which resolves to working-dir: their edits are thrown away with the runner.
           output-mode: >-
             ${{
-              (github.event_name == 'workflow_dispatch' && inputs.mode != 'review' && inputs.prompt != '' && 'branch-pr')
+              (github.event_name == 'schedule' && github.event.schedule == env.AUTOHEAL_CRON && 'branch-pr')
+              || (github.event_name == 'workflow_dispatch' && inputs.mode != 'review' && inputs.prompt != '' && 'branch-pr')
               || 'auto'
             }}
           opencode-config: ${{ secrets.OPENCODE_CONFIG }}
