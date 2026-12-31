@@ -15,6 +15,7 @@
 │   ├── App.tsx                      # Root component → Navigation + 4 sections
 │   ├── main.tsx                     # Entry point (StrictMode + brand.css)
 │   ├── test-setup.ts                # Extends vitest with axe-core a11y matchers
+│   ├── vite-env.d.ts                # Vite client type references
 │   ├── components/
 │   │   ├── Navigation.tsx           # Anchor-link nav bar
 │   │   ├── sections/               # About, Experience, Skills, Contact
@@ -104,7 +105,7 @@ pnpm test:e2e         # Playwright E2E tests
 - **Coverage target**: 80%+ (statements, branches, functions, lines)
 - **Test location**: Unit tests in co-located `__tests__/` dirs; E2E in `tests/e2e/`
 - **Coverage**: `pnpm test --coverage`
-- **Run specific test**: `pnpm test -- src/hooks/UseScrollReveal.test.ts`
+- **Run specific test**: `pnpm test src/hooks/__tests__/UseScrollReveal.test.tsx`
 - **Watch mode**: `pnpm test -- --watch`
 - **Full testing guide**: See `TESTING.md`
 
