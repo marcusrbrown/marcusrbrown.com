@@ -55,3 +55,29 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
+
+/* Below 480px the brand and four links do not fit on one row. Less padding keeps two rows no taller than one. */
+@media (max-width: 479px) {
+  .brand-navigation {
+    padding: var(--space-2) 0;
+  }
+
+  .nav-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .nav-links {
+    align-self: stretch;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 359px) {
+  .nav-links a {
+    font-size: var(--font-size-xs);
+  }
+}
