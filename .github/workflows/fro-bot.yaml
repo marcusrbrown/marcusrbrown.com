@@ -343,7 +343,8 @@ env:
        from the daily report.
 
     9. REPOSITORY STATUS (REPORT ONLY)
-       Collect for today's report:
+       Collect for today's report, after the work of the other categories is
+       done, so that it shows the state this run leaves behind:
        - Summary metrics (issues opened since last run, currently open PRs,
          stale issues/PRs count, main branch check status, security alerts if
          accessible).
@@ -398,8 +399,11 @@ env:
        belongs to (for example the Sunday-only one), list the item under
        "Needs Human Attention".
     2. If today's issue already exists from an earlier run today, keep what
-       that run recorded as done (fixes, PRs, issues) and bring the rest up to
-       date. Immediately before writing, look for today's issue again, in any
+       that run recorded as done (fixes, PRs, issues), carry its open items
+       forward as in step 1, and bring the rest up to date. Drop an open item
+       from any report only after confirming in this run that it is resolved.
+       If you can't check it, keep it with its date and say it was not checked.
+       Immediately before writing, look for today's issue again, in any
        state. Build the whole body in a local file and write it to the issue
        body with `--body-file`. If today's issue exists, update it and make
        sure it is open; otherwise create it. Never put the report in a comment.
@@ -413,7 +417,8 @@ env:
     `gh repo view <owner>/<repo> --json visibility` in this run, and keep the
     mention only if the result is PUBLIC. Otherwise, or if the check fails,
     remove the repository and everything about it, and do not say that you left
-    something out. This wins over noting a skipped repository.
+    something out. This wins over keeping an open item and over noting a
+    skipped repository.
 
     After a successful write, exactly one daily report is open.
 
