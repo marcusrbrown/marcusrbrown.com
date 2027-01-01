@@ -394,7 +394,6 @@ env:
        - `marcusrbrown/tokentoilet` — Next.js patterns, CI safety practices,
          mode-based workflow dispatch
        - `marcusrbrown/vbs` — Vite/TypeScript patterns, CI safety practices
-       - `marcusrbrown/yield-farmer` — DeFi/yield strategy patterns
        - `marcusrbrown/renovate-config` — dependency governance patterns
        - `marcusrbrown/.github` — shared repository conventions, org-level
          workflows and templates
@@ -410,6 +409,15 @@ env:
 
        Keep findings actionable and specific to marcusrbrown.github.io. Skip repos
        with nothing notable.
+
+       Hard boundaries for this category:
+       - This report is public, so name only public repositories. Before you
+         name one, run `gh repo view <owner>/<repo> --json visibility` in this
+         run, and name it only if the result is PUBLIC. Leave out every other
+         repository and everything about it, and do not say that you left
+         something out. This also covers items carried over from an earlier
+         report, and it wins over any instruction to note a skipped
+         repository.
 
     8. UPSTREAM MODERNIZATION WATCH (SUNDAYS UTC ONLY)
        On Sundays UTC, review release notes for pinned upstreams:
