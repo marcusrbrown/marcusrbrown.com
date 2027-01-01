@@ -120,8 +120,8 @@ env:
 
     If more than one issue qualifies as today's report, use the one with the
     lowest number, move anything only the others hold into it, and treat the
-    others as older reports. This is the only time a run changes the other run's
-    section.
+    others as older reports. Only this and the public-repository rule below let
+    a run change the other run's section.
 
     1. Read your own previous report: the older dated report with the latest
        date in its title, open or closed, whose body has a "## Maintenance"
@@ -154,6 +154,15 @@ env:
     3. Read the issue back. Only when it is open and holds the new report, close
        every older open report with a one-line comment linking today's. If the
        write failed, close nothing and say so in the run summary.
+
+    This report is public, so it names only public repositories. Before you
+    write the issue, go through the whole body, including carried items and the
+    section you copy from the other run. For every other repository in it, run
+    `gh repo view <owner>/<repo> --json visibility` in this run, and keep the
+    mention only if the result is PUBLIC. Otherwise, or if the check fails,
+    remove the repository and everything about it, and do not say that you left
+    something out. This wins over copying the other section unchanged and over
+    noting a skipped repository.
 
     After a successful write, exactly one daily report is open.
 
@@ -394,7 +403,6 @@ env:
        - `marcusrbrown/tokentoilet` — Next.js patterns, CI safety practices,
          mode-based workflow dispatch
        - `marcusrbrown/vbs` — Vite/TypeScript patterns, CI safety practices
-       - `marcusrbrown/yield-farmer` — DeFi/yield strategy patterns
        - `marcusrbrown/renovate-config` — dependency governance patterns
        - `marcusrbrown/.github` — shared repository conventions, org-level
          workflows and templates
@@ -447,8 +455,8 @@ env:
 
     If more than one issue qualifies as today's report, use the one with the
     lowest number, move anything only the others hold into it, and treat the
-    others as older reports. This is the only time a run changes the other run's
-    section.
+    others as older reports. Only this and the public-repository rule below let
+    a run change the other run's section.
 
     1. Read your own previous report: the older dated report with the latest
        date in its title, open or closed, whose body has a "## Autohealing"
@@ -483,6 +491,15 @@ env:
     3. Read the issue back. Only when it is open and holds the new report, close
        every older open report with a one-line comment linking today's. If the
        write failed, close nothing and say so in the run summary.
+
+    This report is public, so it names only public repositories. Before you
+    write the issue, go through the whole body, including carried items and the
+    section you copy from the other run. For every other repository in it, run
+    `gh repo view <owner>/<repo> --json visibility` in this run, and keep the
+    mention only if the result is PUBLIC. Otherwise, or if the check fails,
+    remove the repository and everything about it, and do not say that you left
+    something out. This wins over copying the other section unchanged and over
+    noting a skipped repository.
 
     After a successful write, exactly one daily report is open.
 
